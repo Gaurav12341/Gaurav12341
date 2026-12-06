@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="t d">
+  <title id="t">Impact at Honeywell, in numbers</title>
+  <desc id="d">Dashboard API 20 s to 2 s on 50K records. Deployment time cut 67%, from 2 h to 40 min. About 40% fewer failed or stuck alert deliveries with Kafka. Patient-safety alerts reach web and mobile within 3 s. 150+ field engineers use my RAG agent. 60+ test cases and 24 stories generated in one release by a 4-agent SDLC workflow.</desc>
+  <defs>
+    <linearGradient id="nE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F8"/><stop offset="1" stop-color="#7FE8C6"/></linearGradient>
+    <linearGradient id="nV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F8"/><stop offset="1" stop-color="#B7ADFF"/></linearGradient>
+    <linearGradient id="nA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F8"/><stop offset="1" stop-color="#F8CB86"/></linearGradient>
+    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glE" cx="0" cy="0" r="1"><stop offset="0" stop-color="#2DD4A3" stop-opacity=".16"/><stop offset="1" stop-color="#2DD4A3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glV" cx="0" cy="0" r="1"><stop offset="0" stop-color="#7C6CF6" stop-opacity=".2"/><stop offset="1" stop-color="#7C6CF6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glA" cx="0" cy="0" r="1"><stop offset="0" stop-color="#F5B454" stop-opacity=".14"/><stop offset="1" stop-color="#F5B454" stop-opacity="0"/></radialGradient>
+
+    <!-- double-bezel card: outer shell + inner core -->
+    <g id="card">
+      <rect x=".5" y=".5" width="415" height="211" rx="24" fill="#FFFFFF" fill-opacity=".025" stroke="#FFFFFF" stroke-opacity=".08"/>
+      <rect x="6.5" y="6.5" width="403" height="199" rx="18" fill="#0B0D13" stroke="#FFFFFF" stroke-opacity=".05"/>
+      <rect x="40" y="7" width="336" height="1" fill="url(#hl)"/>
+    </g>
+  </defs>
+
+  <style>
+    :root { --out: cubic-bezier(0.23, 1, 0.32, 1); }
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    .eye { font-size: 13px; letter-spacing: 2.4px; fill: #7D8396; }
+    .num { font-size: 54px; font-weight: 650; letter-spacing: -1.6px; }
+    .lab { font-size: 19px; fill: #E3E6EE; font-weight: 500; }
+    .det { font-size: 15px; fill: #848A9E; }
+
+    /* staggered entrance, content visible if animation never runs */
+    .c { animation: rise .8s var(--out) backwards; }
+    .c1 { animation-delay: .05s; } .c2 { animation-delay: .11s; } .c3 { animation-delay: .17s; }
+    .c4 { animation-delay: .23s; } .c5 { animation-delay: .29s; } .c6 { animation-delay: .35s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+    /* before → after meters: base state is the final ratio */
+    .bar { transform-box: fill-box; transform-origin: left center; animation: 1.6s var(--out) .7s backwards; }
+    .b1 { transform: scaleX(.1);  animation-name: m1; } @keyframes m1 { from { transform: scaleX(1); } }
+    .b2 { transform: scaleX(.333); animation-name: m2; } @keyframes m2 { from { transform: scaleX(1); } }
+    .b3 { transform: scaleX(.6);  animation-name: m3; } @keyframes m3 { from { transform: scaleX(1); } }
+
+    /* ≤3 s alert: a signal crosses the wire every 3 s (constant motion = linear) */
+    .sig { animation: sig 3s linear infinite; }
+    @keyframes sig { from { transform: translateX(0); } 70%, to { transform: translateX(352px); } }
+    .sigfade { animation: sigf 3s linear infinite; }
+    @keyframes sigf { 0% { opacity: 0; } 8%, 62% { opacity: 1; } 70%, 100% { opacity: 0; } }
+    .hit { transform-box: fill-box; transform-origin: center; animation: hit 3s var(--out) infinite; }
+    @keyframes hit { 0%, 68% { transform: scale(1); opacity: 0; } 72% { opacity: .7; } 100% { transform: scale(3); opacity: 0; } }
+
+    /* live ping */
+    .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s var(--out) infinite; }
+    @keyframes ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+
+    /* 4 agents hand off in sequence */
+    .ag { animation: ag 4s cubic-bezier(0.45, 0, 0.55, 1) infinite; opacity: .25; }
+    .a2 { animation-delay: .8s; } .a3 { animation-delay: 1.6s; } .a4 { animation-delay: 2.4s; }
+    @keyframes ag { 0%, 100% { opacity: .25; } 10%, 25% { opacity: 1; } 45% { opacity: .25; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .c { animation: fade .4s ease backwards; } @keyframes fade { from { opacity: 0; } }
+      .bar, .sig, .sigfade, .hit, .ping, .ag { animation: none; }
+      .ag { opacity: 1; } .sig { transform: translateX(352px); } .hit { opacity: 0; }
+    }
+  </style>
+
+  <!-- 1 · latency -->
+  <g class="c c1">
+    <use href="#card"/>
+    <text x="32" y="46" class="mono eye">LATENCY</text>
+    <text x="30" y="108" class="sans num" fill="url(#nE)">20 s → 2 s</text>
+    <text x="32" y="142" class="sans lab">Dashboard API on 50K records</text>
+    <text x="32" y="166" class="sans det">N+1 fix · pagination · Redis · pool tuning</text>
+    <rect x="32" y="182" width="352" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".08"/>
+    <rect class="bar b1" x="32" y="182" width="352" height="3" rx="1.5" fill="#2DD4A3"/>
+  </g>
+
+  <!-- 2 · deployment -->
+  <g class="c c2" transform="translate(432 0)">
+    <use href="#card"/>
+    <text x="32" y="46" class="mono eye">DEPLOYMENT</text>
+    <text x="30" y="108" class="sans num" fill="url(#nV)">−67%</text>
+    <text x="32" y="142" class="sans lab">Install time 2 h → 40 min</text>
+    <text x="32" y="166" class="sans det">Sole owner of the .NET 8 installer · 50+ sites</text>
+    <rect x="32" y="182" width="352" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".08"/>
+    <rect class="bar b2" x="32" y="182" width="352" height="3" rx="1.5" fill="#9D90FF"/>
+  </g>
+
+  <!-- 3 · reliability -->
+  <g class="c c3" transform="translate(864 0)">
+    <use href="#card"/>
+    <text x="32" y="46" class="mono eye">RELIABILITY</text>
+    <text x="30" y="108" class="sans num" fill="url(#nE)">~40%</text>
+    <text x="32" y="142" class="sans lab">Fewer failed or stuck alert deliveries</text>
+    <text x="32" y="166" class="sans det">Kafka · manual offsets · idempotent handlers</text>
+    <rect x="32" y="182" width="352" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".08"/>
+    <rect class="bar b3" x="32" y="182" width="352" height="3" rx="1.5" fill="#2DD4A3"/>
+  </g>
+
+  <!-- 4 · patient safety -->
+  <g class="c c4" transform="translate(0 228)">
+    <use href="#card"/>
+    <text x="32" y="46" class="mono eye">PATIENT SAFETY</text>
+    <text x="30" y="108" class="sans num" fill="url(#nA)">≤ 3 s</text>
+    <text x="32" y="142" class="sans lab">Worst-case alert to web + mobile</text>
+    <text x="32" y="166" class="sans det">gRPC between services · SignalR push</text>
+    <rect x="32" y="183" width="352" height="1" fill="#FFFFFF" fill-opacity=".10"/>
+    <circle class="hit" cx="384" cy="183.5" r="5" fill="#F5B454"/>
+    <circle cx="384" cy="183.5" r="3" fill="#F5B454" fill-opacity=".5"/>
+    <g class="sigfade"><rect class="sig" x="20" y="182" width="16" height="3" rx="1.5" fill="#F5B454"/></g>
+  </g>
+
+  <!-- 5 · applied AI -->
+  <g class="c c5" transform="translate(432 228)">
+    <use href="#card"/>
+    <text x="32" y="46" class="mono eye">AI IN PRODUCTION</text>
+    <circle class="ping" cx="384" cy="41" r="4" fill="#2DD4A3"/>
+    <circle cx="384" cy="41" r="4" fill="#2DD4A3"/>
+    <text x="30" y="108" class="sans num" fill="url(#nE)">150+</text>
+    <text x="32" y="142" class="sans lab">Field engineers use my RAG agent</text>
+    <text x="32" y="166" class="sans det">Cloud + air-gapped · answers in under 5 s</text>
+    <g class="mono" font-size="12" fill="#6F7588">
+      <text x="32" y="190">Gemini · Ollama · pgvector · FAISS</text>
+    </g>
+  </g>
+
+  <!-- 6 · agentic SDLC -->
+  <g class="c c6" transform="translate(864 228)">
+    <use href="#card"/>
+    <text x="32" y="46" class="mono eye">AGENTIC SDLC</text>
+    <text x="30" y="108" class="sans num" fill="url(#nV)">60+</text>
+    <text x="32" y="142" class="sans lab">Test cases + 24 stories, one release</text>
+    <text x="32" y="166" class="sans det">4 agents · Jira MCP · ~$6K saved</text>
+    <g class="mono" font-size="11" fill="#C9C3FF">
+      <g class="ag a1"><rect x="32" y="178" width="86" height="16" rx="8" fill="#9D90FF" fill-opacity=".14"/><text x="40" y="190">requirements</text></g>
+      <g class="ag a2"><rect x="124" y="178" width="76" height="16" rx="8" fill="#9D90FF" fill-opacity=".14"/><text x="138" y="190">stories</text></g>
+      <g class="ag a3"><rect x="208" y="178" width="90" height="16" rx="8" fill="#9D90FF" fill-opacity=".14"/><text x="219" y="190">test cases</text></g>
+      <g class="ag a4"><rect x="306" y="178" width="78" height="16" rx="8" fill="#9D90FF" fill-opacity=".14"/><text x="337" y="190">QA</text></g>
+    </g>
+  </g>
+</svg>

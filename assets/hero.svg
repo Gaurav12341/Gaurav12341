@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="t d">
+  <title id="t">Gaurav Raj: Backend &amp; AI Engineer</title>
+  <desc id="d">Backend engineer at Honeywell building healthcare systems across 50+ hospital networks, plus RAG, agents and MCP. Open to Backend, AI and Full-stack roles in Bengaluru, Hyderabad or remote from India.</desc>
+  <defs>
+    <radialGradient id="gV" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7C6CF6" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#7C6CF6" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#7C6CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gE" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2DD4A3" stop-opacity=".30"/>
+      <stop offset=".55" stop-color="#2DD4A3" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#2DD4A3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4F5F8"/>
+      <stop offset=".7" stop-color="#E6E3FF"/>
+      <stop offset="1" stop-color="#B9F3DF"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#FFFFFF" fill-opacity=".07"/>
+    </pattern>
+    <radialGradient id="fade" cx="78%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dotMask"><rect width="1280" height="440" fill="url(#fade)"/></mask>
+    <clipPath id="card"><rect width="1280" height="440" rx="28"/></clipPath>
+    <clipPath id="term"><rect x="100" y="290" width="516" height="46"/></clipPath>
+  </defs>
+
+  <style>
+    :root { --out: cubic-bezier(0.23, 1, 0.32, 1); }
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+
+    /* ambient drift: on-screen movement, slow sine-like in-out */
+    .drift-a { animation: driftA 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    .drift-b { animation: driftB 22s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    @keyframes driftA { to { transform: translate(-60px, 40px); } }
+    @keyframes driftB { to { transform: translate(50px, -36px); } }
+
+    /* entrance: staggered fade-up, strong ease-out, once */
+    .in { animation: rise .7s var(--out) backwards; }
+    .d1 { animation-delay: .05s; } .d2 { animation-delay: .13s; } .d3 { animation-delay: .21s; }
+    .d4 { animation-delay: .29s; } .d5 { animation-delay: .37s; } .d6 { animation-delay: .5s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+    /* typing: a bg-coloured shutter steps right to reveal each role, then wipes back */
+    .role { opacity: 0; animation: roleWin 12s linear infinite; }
+    .r2 { animation-delay: 4s; } .r3 { animation-delay: 8s; }
+    @keyframes roleWin { 0%, 32.9% { opacity: 1; } 33%, 100% { opacity: 0; } }
+    .shutter { animation: 12s linear infinite; }
+    .s1 { animation-name: type1; } .s2 { animation-name: type2; animation-delay: 4s; } .s3 { animation-name: type3; animation-delay: 8s; }
+    @keyframes type1 { 0% { transform: translateX(0); animation-timing-function: steps(40); } 11% { transform: translateX(432px); } 28% { transform: translateX(432px); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); } 32% { transform: translateX(0); } 100% { transform: translateX(0); } }
+    @keyframes type2 { 0% { transform: translateX(0); animation-timing-function: steps(32); } 9% { transform: translateX(346px); } 28% { transform: translateX(346px); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); } 32% { transform: translateX(0); } 100% { transform: translateX(0); } }
+    @keyframes type3 { 0% { transform: translateX(0); animation-timing-function: steps(41); } 11% { transform: translateX(443px); } 28% { transform: translateX(443px); animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); } 32% { transform: translateX(0); } 100% { transform: translateX(0); } }
+    .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* status dot: soft radar ping */
+    .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s var(--out) infinite; }
+    @keyframes ping { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+
+    /* mesh: packets travel along each edge (constant motion = linear) */
+    .wire { fill: none; stroke: #FFFFFF; stroke-opacity: .09; stroke-width: 1.5; }
+    .pkt { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 4 96; stroke-dashoffset: 100; animation: flow 3.2s linear infinite; }
+    .em { stroke: #2DD4A3; } .vi { stroke: #9D90FF; } .am { stroke: #F5B454; }
+    @keyframes flow { to { stroke-dashoffset: 0; } }
+    .node rect { fill: #0E1118; stroke: #FFFFFF; stroke-opacity: .11; }
+    .node.own rect { stroke: #2DD4A3; stroke-opacity: .45; }
+    .breathe { animation: breathe 4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    @keyframes breathe { from { opacity: .35; } to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drift-a, .drift-b, .pkt, .ping, .caret, .breathe, .shutter { animation: none; }
+      .pkt { stroke-dashoffset: 50; }
+      .in { animation: fadeOnly .4s ease backwards; }
+      @keyframes fadeOnly { from { opacity: 0; } }
+      .role { animation: none; }
+      .r1 { opacity: 1; }
+      .s1 { transform: translateX(432px); }
+    }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="440" fill="#07080C"/>
+    <circle class="drift-a" cx="1010" cy="70" r="360" fill="url(#gV)"/>
+    <circle class="drift-b" cx="1180" cy="420" r="320" fill="url(#gE)"/>
+    <circle class="drift-b" cx="120" cy="-40" r="260" fill="url(#gV)" opacity=".5"/>
+    <rect width="1280" height="440" fill="url(#dots)" mask="url(#dotMask)"/>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="439" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>
+
+  <!-- ===== Left: identity ===== -->
+  <g class="in d1">
+    <rect x="64" y="70" width="304" height="30" rx="15" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".10"/>
+    <circle cx="84" cy="85" r="3.5" fill="#2DD4A3"/>
+    <text x="98" y="90" class="mono" font-size="13" letter-spacing="2.6" fill="#B8BDCB">BACKEND · AI · FULL-STACK</text>
+  </g>
+
+  <text x="60" y="186" class="sans in d2" font-size="80" font-weight="650" letter-spacing="-2.4" fill="url(#name)">Gaurav Raj</text>
+
+  <text class="sans in d3" font-size="20" fill="#9AA0B2">
+    <tspan x="64" y="230">Backend engineer at <tspan fill="#E8EAF0">Honeywell</tspan>, on a healthcare platform</tspan>
+    <tspan x="64" y="259">running across <tspan fill="#E8EAF0">50+ hospital networks</tspan>. I also build AI agents.</tspan>
+  </text>
+
+  <!-- terminal line with typed roles -->
+  <g class="in d4">
+    <rect x="64" y="288" width="560" height="50" rx="14" fill="#0C0E14" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <text x="84" y="319" class="mono" font-size="18" fill="#2DD4A3">❯</text>
+    <g clip-path="url(#term)"><g transform="translate(108 0)">
+      <g class="role r1">
+        <text x="0" y="319" class="mono" font-size="18" fill="#E8EAF0">backend engineer · .NET 8 · Kafka · gRPC</text>
+        <g class="shutter s1"><rect x="0" y="296" width="500" height="34" fill="#0C0E14"/><rect class="caret" x="1" y="303" width="9" height="20" rx="1" fill="#2DD4A3"/></g>
+      </g>
+      <g class="role r2">
+        <text x="0" y="319" class="mono" font-size="18" fill="#E8EAF0">ai engineer · RAG · agents · MCP</text>
+        <g class="shutter s2"><rect x="0" y="296" width="500" height="34" fill="#0C0E14"/><rect class="caret" x="1" y="303" width="9" height="20" rx="1" fill="#9D90FF"/></g>
+      </g>
+      <g class="role r3">
+        <text x="0" y="319" class="mono" font-size="18" fill="#E8EAF0">full-stack · React · Next.js · TypeScript</text>
+        <g class="shutter s3"><rect x="0" y="296" width="500" height="34" fill="#0C0E14"/><rect class="caret" x="1" y="303" width="9" height="20" rx="1" fill="#F5B454"/></g>
+      </g>
+    </g></g>
+  </g>
+
+  <!-- status -->
+  <g class="in d5">
+    <circle class="ping" cx="74" cy="374" r="5" fill="#2DD4A3"/>
+    <circle cx="74" cy="374" r="5" fill="#2DD4A3"/>
+    <text x="90" y="380" class="sans" font-size="16" fill="#C9CDD8">Open to <tspan fill="#FFFFFF" font-weight="600">Backend, AI &amp; Full-stack</tspan> roles · Bengaluru · Hyderabad · Remote (India)</text>
+  </g>
+
+  <!-- ===== Right: service mesh ===== -->
+  <g class="in d6">
+    <!-- wires -->
+    <path id="w1" class="wire" d="M820 116 C 870 116, 880 116, 918 116"/>
+    <path id="w2" class="wire" d="M1038 108 C 1070 100, 1070 70, 1102 70"/>
+    <path id="w3" class="wire" d="M1038 124 C 1070 132, 1070 164, 1102 164"/>
+    <path id="w4" class="wire" d="M1150 182 C 1150 220, 1070 220, 1040 252"/>
+    <path id="w5" class="wire" d="M1150 88 C 1230 120, 1230 230, 1050 262"/>
+    <path id="w6" class="wire" d="M1040 278 C 1070 310, 1110 330, 1130 346"/>
+    <path id="w7" class="wire" d="M918 268 C 880 268, 860 268, 830 300"/>
+    <path id="w8" class="wire" d="M780 300 C 760 240, 760 170, 778 134"/>
+
+    <!-- packets -->
+    <path class="pkt em" d="M820 116 C 870 116, 880 116, 918 116" pathLength="100"/>
+    <path class="pkt em" style="animation-delay:.6s" d="M1038 108 C 1070 100, 1070 70, 1102 70" pathLength="100"/>
+    <path class="pkt em" style="animation-delay:.9s" d="M1038 124 C 1070 132, 1070 164, 1102 164" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:1.4s" d="M1150 182 C 1150 220, 1070 220, 1040 252" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:2s" d="M1150 88 C 1230 120, 1230 230, 1050 262" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:2.4s" d="M1040 278 C 1070 310, 1110 330, 1130 346" pathLength="100"/>
+    <path class="pkt am" style="animation-delay:.3s" d="M918 268 C 880 268, 860 268, 830 300" pathLength="100"/>
+    <path class="pkt am" style="animation-delay:1.1s" d="M780 300 C 760 240, 760 170, 778 134" pathLength="100"/>
+
+    <!-- nodes -->
+    <g class="node mono" font-size="13" fill="#B8BDCB">
+      <g><rect x="712" y="98" width="108" height="36" rx="18"/><circle cx="730" cy="116" r="3.5" fill="#F5B454"/><text x="742" y="121">clients</text></g>
+      <g class="own"><rect x="918" y="98" width="120" height="36" rx="18"/><circle cx="936" cy="116" r="3.5" fill="#2DD4A3" class="breathe"/><text x="948" y="121">gateway</text></g>
+      <g class="own"><rect x="1102" y="52" width="124" height="36" rx="18"/><circle cx="1120" cy="70" r="3.5" fill="#2DD4A3" class="breathe" style="animation-delay:1s"/><text x="1132" y="75">rules</text></g>
+      <g class="own"><rect x="1102" y="146" width="124" height="36" rx="18"/><circle cx="1120" cy="164" r="3.5" fill="#2DD4A3" class="breathe" style="animation-delay:2s"/><text x="1132" y="169">notify</text></g>
+      <g><rect x="918" y="250" width="122" height="36" rx="18"/><circle cx="936" cy="268" r="3.5" fill="#9D90FF"/><text x="948" y="273">kafka</text></g>
+      <g><rect x="1090" y="346" width="132" height="36" rx="18"/><circle cx="1108" cy="364" r="3.5" fill="#9D90FF"/><text x="1120" y="369">postgres</text></g>
+      <g><rect x="726" y="300" width="128" height="36" rx="18"/><circle cx="744" cy="318" r="3.5" fill="#F5B454" class="breathe" style="animation-delay:.5s"/><text x="756" y="323">rag-agent</text></g>
+    </g>
+  </g>
+</svg>

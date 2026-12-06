@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" role="img" aria-labelledby="t d">
+  <title id="t">The platform I work on</title>
+  <desc id="d">A healthcare nurse-call platform deployed on-prem across 50+ hospital networks: 15+ .NET 8 microservices. A React dashboard calls the API Gateway over REST and GraphQL; the gateway uses Keycloak SSO and calls services over gRPC. I built and own the API Gateway, User/Org Management, Rules Engine and Clinical Notifications. Services exchange events over Kafka; clinical alerts reach mobile through SignalR within 3 seconds.</desc>
+  <defs>
+    <radialGradient id="gV" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7C6CF6" stop-opacity=".22"/><stop offset="1" stop-color="#7C6CF6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2DD4A3" stop-opacity=".16"/><stop offset="1" stop-color="#2DD4A3" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity=".035"/></pattern>
+    <clipPath id="card"><rect width="1280" height="620" rx="28"/></clipPath>
+    <clipPath id="bus"><rect x="104" y="540" width="700" height="44" rx="22"/></clipPath>
+  </defs>
+
+  <style>
+    :root { --out: cubic-bezier(0.23, 1, 0.32, 1); }
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace; }
+    .box { fill: #0D1017; stroke: #FFFFFF; stroke-opacity: .10; }
+    .own { stroke: #2DD4A3; stroke-opacity: .55; }
+    .ghost { fill: none; stroke: #FFFFFF; stroke-opacity: .16; stroke-dasharray: 5 6; }
+    .h { font-size: 19px; font-weight: 600; fill: #ECEEF3; }
+    .s { font-size: 14px; fill: #8A90A3; }
+    .lbl { font-size: 13px; fill: #6F7689; letter-spacing: .4px; }
+    .tag { font-size: 10.5px; letter-spacing: 1.6px; fill: #2DD4A3; }
+    .wire { fill: none; stroke: #FFFFFF; stroke-opacity: .12; stroke-width: 1.5; }
+    .pkt { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 3.5 96.5; stroke-dashoffset: 100; animation: flow 2.8s linear infinite; }
+    .em { stroke: #2DD4A3; } .vi { stroke: #9D90FF; } .am { stroke: #F5B454; }
+    @keyframes flow { to { stroke-dashoffset: 0; } }
+    .stream { fill: none; stroke: #9D90FF; stroke-opacity: .55; stroke-width: 2; stroke-dasharray: 14 22; animation: stream 1.6s linear infinite; }
+    @keyframes stream { to { stroke-dashoffset: -36; } }
+
+    .c { animation: rise .8s var(--out) backwards; }
+    .r1 { animation-delay: .05s; } .r2 { animation-delay: .15s; } .r3 { animation-delay: .25s; } .r4 { animation-delay: .35s; } .r5 { animation-delay: .5s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    .pulse { animation: pulse 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    @keyframes pulse { 0%, 100% { stroke-opacity: .35; } 50% { stroke-opacity: .8; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pkt, .stream, .pulse { animation: none; }
+      .pkt { stroke-dashoffset: 50; }
+      .c { animation: fade .4s ease backwards; } @keyframes fade { from { opacity: 0; } }
+    }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="620" fill="#07080C"/>
+    <rect width="1280" height="620" fill="url(#grid)"/>
+    <circle cx="640" cy="300" r="420" fill="url(#gV)"/>
+    <circle cx="1150" cy="120" r="300" fill="url(#gE)"/>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="619" rx="27.5" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>
+
+  <!-- header -->
+  <g class="c r1">
+    <text x="48" y="54" class="mono" font-size="13" letter-spacing="2.6" fill="#7D8396">THE PLATFORM I WORK ON</text>
+    <text x="48" y="88" class="sans" font-size="25" font-weight="600" fill="#F1F2F6">Healthcare nurse-call platform · <tspan fill="#7FE8C6">50+ hospital networks</tspan> · on-prem</text>
+    <g class="mono" font-size="13" fill="#9AA0B2">
+      <rect x="1000" y="40" width="14" height="14" rx="4" class="box own"/><text x="1022" y="52">built &amp; owned by me</text>
+      <rect x="1000" y="66" width="14" height="14" rx="4" class="box"/><text x="1022" y="78">15+ .NET 8 services</text>
+    </g>
+  </g>
+
+  <!-- wires (drawn under boxes) -->
+  <g class="c r5">
+    <path class="wire" d="M270 196 C270 236, 560 222, 560 260"/>
+    <path class="wire" d="M640 330 C640 370, 229 370, 229 410"/>
+    <path class="wire" d="M640 330 C640 370, 503 370, 503 410"/>
+    <path class="wire" d="M640 330 C640 370, 777 370, 777 410"/>
+    <path class="wire" d="M640 330 C640 370, 1051 370, 1051 410"/>
+    <path class="wire" d="M840 295 L960 295" stroke-dasharray="4 5"/>
+    <path class="wire" d="M229 480 L229 540"/>
+    <path class="wire" d="M503 480 L503 540"/>
+    <path class="wire" d="M777 480 L777 540"/>
+    <path class="wire" d="M1051 480 L1051 540"/>
+    <path class="wire" d="M804 562 L830 562"/>
+    <path class="wire" d="M880 410 C896 320, 920 260, 920 196"/>
+
+    <path class="pkt em" d="M270 196 C270 236, 560 222, 560 260" pathLength="100"/>
+    <path class="pkt em" style="animation-delay:.5s" d="M640 330 C640 370, 229 370, 229 410" pathLength="100"/>
+    <path class="pkt em" style="animation-delay:.8s" d="M640 330 C640 370, 503 370, 503 410" pathLength="100"/>
+    <path class="pkt em" style="animation-delay:1.1s" d="M640 330 C640 370, 777 370, 777 410" pathLength="100"/>
+    <path class="pkt em" style="animation-delay:1.4s" d="M640 330 C640 370, 1051 370, 1051 410" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:1.6s" d="M229 480 L229 540" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:1.9s" d="M503 480 L503 540" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:.2s" d="M777 540 L777 480" pathLength="100"/>
+    <path class="pkt vi" style="animation-delay:2.2s" d="M1051 480 L1051 540" pathLength="100"/>
+    <path class="pkt am" style="animation-duration:2s" d="M880 410 C896 320, 920 260, 920 196" pathLength="100"/>
+
+    <g class="mono lbl">
+      <text x="300" y="236">REST · GraphQL</text>
+      <text x="654" y="360">gRPC</text>
+      <text x="850" y="286">OIDC</text>
+      <text x="934" y="236" fill="#C99A4E">SignalR · ≤ 3 s</text>
+      <text x="240" y="516">events</text>
+    </g>
+  </g>
+
+  <!-- row 1: clients -->
+  <g class="c r2">
+    <rect x="120" y="136" width="300" height="60" rx="16" class="box"/>
+    <text x="142" y="163" class="sans h">Web dashboard</text>
+    <text x="142" y="184" class="mono s">React · Redux · TypeScript</text>
+    <rect x="860" y="136" width="300" height="60" rx="16" class="box"/>
+    <text x="882" y="163" class="sans h">Mobile app</text>
+    <text x="882" y="184" class="mono s">real-time clinical alerts</text>
+  </g>
+
+  <!-- row 2: gateway + keycloak -->
+  <g class="c r3">
+    <rect x="440" y="260" width="400" height="70" rx="18" class="box own pulse" stroke-width="1.5"/>
+    <text x="464" y="291" class="sans h">API Gateway</text>
+    <text x="464" y="314" class="mono s">OAuth2 · JWT · 3-role RBAC · rate limit</text>
+    <rect x="960" y="268" width="220" height="54" rx="14" class="box"/>
+    <text x="980" y="292" class="sans" font-size="17" font-weight="600" fill="#ECEEF3">Keycloak SSO</text>
+    <text x="980" y="311" class="mono" font-size="12.5" fill="#8A90A3">introduced + automated</text>
+  </g>
+
+  <!-- row 3: services -->
+  <g class="c r4">
+    <rect x="104" y="410" width="250" height="70" rx="18" class="box own"/>
+    <text x="126" y="441" class="sans h">User / Org Mgmt</text>
+    <text x="126" y="464" class="mono s">users · orgs · roles</text>
+
+    <rect x="378" y="410" width="250" height="70" rx="18" class="box own"/>
+    <text x="400" y="441" class="sans h">Rules Engine</text>
+    <text x="400" y="464" class="mono s">site / ward routing</text>
+
+    <rect x="652" y="410" width="250" height="70" rx="18" class="box own"/>
+    <text x="674" y="441" class="sans h">Clinical Notifications</text>
+    <text x="674" y="464" class="mono s">patient-safety alerts</text>
+
+    <rect x="926" y="410" width="250" height="70" rx="18" class="ghost"/>
+    <text x="948" y="441" class="sans h" fill="#A5AABA">+ 11 more services</text>
+    <text x="948" y="464" class="mono s">.NET 8 · C#</text>
+  </g>
+
+  <!-- row 4: data -->
+  <g class="c r5">
+    <rect x="104" y="540" width="700" height="44" rx="22" class="box" stroke="#9D90FF" stroke-opacity=".35"/>
+    <g clip-path="url(#bus)"><path class="stream" d="M120 562 H800"/></g>
+    <rect x="126" y="551" width="150" height="22" rx="11" fill="#0D1017"/>
+    <text x="138" y="567" class="mono" font-size="14" fill="#C9C3FF">Kafka event bus</text>
+    <rect x="830" y="540" width="170" height="44" rx="14" class="box"/>
+    <text x="852" y="567" class="mono" font-size="15" fill="#D5D8E1">PostgreSQL</text>
+    <rect x="1022" y="540" width="154" height="44" rx="14" class="box"/>
+    <text x="1044" y="567" class="mono" font-size="15" fill="#D5D8E1">Redis</text>
+  </g>
+</svg>
